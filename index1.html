@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nidhi Pandey | Creative Developer</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #050505;
+        --card: #0f0f0f;
+        --text: #ffffff;
+        --mute: #a1a1a1;
+        --accent: #00e2ff;
+        --secondary: #7000ff;
+        --border: rgba(255, 255, 255, 0.08);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+      }
+
+      /* --- Background Animation --- */
+      .blob {
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        background: linear-gradient(135deg, var(--accent), var(--secondary));
+        filter: blur(100px);
+        border-radius: 50%;
+        z-index: -1;
+        opacity: 0.1;
+        animation: move 25s infinite alternate;
+      }
+
+      @keyframes move {
+        from {
+          transform: translate(-10%, 5%);
+        }
+        to {
+          transform: translate(30%, 20%);
+        }
+      }
+
+      /* --- Navigation --- */
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        background: rgba(5, 5, 5, 0.8);
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1.2rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-weight: 800;
+        font-size: 1.4rem;
+        color: #fff;
+        text-decoration: none;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      nav a {
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        opacity: 0.6;
+        transition: 0.3s;
+      }
+
+      nav a:hover {
+        opacity: 1;
+        color: var(--accent);
+      }
+
+      /* --- Hero --- */
+      .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 0 2rem;
+      }
+
+      .hero-tagline {
+        font-size: 0.8rem;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        margin-bottom: 1rem;
+        font-weight: 700;
+      }
+
+      .hero h1 {
+        font-size: clamp(3.5rem, 12vw, 7rem);
+        font-weight: 800;
+        line-height: 0.85;
+        margin-bottom: 2rem;
+        letter-spacing: -4px;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+        color: var(--mute);
+        max-width: 550px;
+        margin-bottom: 2.5rem;
+      }
+
+      .btn {
+        padding: 1rem 2.5rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: 0.4s;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #000;
+      }
+      .btn-primary:hover {
+        background: #fff;
+        transform: scale(1.05);
+      }
+
+      /* --- Sections --- */
+      section {
+        padding: 100px 2rem;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      h2 {
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        font-weight: 800;
+      }
+
+      /* --- Skills Progress Bars --- */
+      .skills-grid {
+        display: grid;
+        gap: 2rem;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      }
+
+      .skill-item {
+        margin-bottom: 1.5rem;
+      }
+
+      .skill-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+      }
+
+      .progress-bg {
+        width: 100%;
+        height: 6px;
+        background: #1a1a1a;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: var(--accent);
+        width: 0;
+        transition: 2s ease-out;
+      }
+
+      /* --- Testimonial/Philosophy --- */
+      .quote-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 3rem;
+        border-radius: 30px;
+        text-align: center;
+      }
+
+      .quote-text {
+        font-size: 1.8rem;
+        font-weight: 300;
+        font-style: italic;
+        color: var(--text);
+        margin-bottom: 1.5rem;
+      }
+
+      /* --- Grid --- */
+      .grid {
+        display: grid;
+        gap: 2rem;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 2.5rem;
+        border-radius: 20px;
+        transition: 0.4s;
+      }
+
+      .card:hover {
+        border-color: var(--accent);
+        transform: translateY(-10px);
+      }
+
+      /* --- Reveal Logic --- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: 0.8s ease;
+      }
+      .reveal.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 768px) {
+        nav ul {
+          display: none;
+        }
+        .hero h1 {
+          font-size: 4rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="blob"></div>
+
+    <header>
+      <nav>
+        <a href="#" class="logo">NP.</a>
+        <ul>
+          <li><a href="#Home">Home</a></li>
+          <li><a href="#Skills">Skills</a></li>
+          <li><a href="#Projects">Work</a></li>
+          <li><a href="#Contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section id="Home" class="hero">
+      <span class="hero-tagline reveal">B.Tech IT Student @ SLRTCE</span>
+      <h1 class="reveal">Build.<br />Innovate.</h1>
+      <p class="reveal">
+        I'm Nidhi Pandey, a developer focused on creating functional, beautiful,
+        and user-centered digital products.
+      </p>
+      <a href="#Projects" class="btn btn-primary reveal">Explore Projects</a>
+    </section>
+
+    <section id="Skills">
+      <h2 class="reveal">01. Technical Proficiency</h2>
+      <div class="skills-grid reveal">
+        <div class="skill-item">
+          <div class="skill-info">
+            <span>Frontend Dev</span><span>90%</span>
+          </div>
+          <div class="progress-bg">
+            <div class="progress-fill" style="width: 90%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>JavaScript</span><span>85%</span></div>
+          <div class="progress-bg">
+            <div class="progress-fill" style="width: 85%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>UI Design</span><span>75%</span></div>
+          <div class="progress-bg">
+            <div class="progress-fill" style="width: 75%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info">
+            <span>Backend (Node)</span><span>60%</span>
+          </div>
+          <div class="progress-bg">
+            <div class="progress-fill" style="width: 60%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="Projects">
+      <h2 class="reveal">02. Selected Work</h2>
+      <div class="grid">
+        <div class="card reveal">
+          <h3>Amazon Replica</h3>
+          <p>
+            Full-stack e-commerce experience featuring React and secure payment
+            gateways.
+          </p>
+          <div
+            style="
+              color: var(--accent);
+              font-weight: 700;
+              font-size: 0.7rem;
+              letter-spacing: 1px;
+            "
+          >
+            REACT • FIREBASE • STRIPE
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3>Productivity Timer</h3>
+          <p>
+            A sleek, focused application built to enhance workflow using
+            advanced JS timing logic.
+          </p>
+          <div
+            style="
+              color: var(--accent);
+              font-weight: 700;
+              font-size: 0.7rem;
+              letter-spacing: 1px;
+            "
+          >
+            HTML5 • CSS3 • JS
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="quote-card reveal">
+        <p class="quote-text">
+          "Good design is obvious. Great design is transparent."
+        </p>
+        <span style="color: var(--mute)">— My Coding Philosophy</span>
+      </div>
+    </section>
+
+    <section id="Contact" style="text-align: center">
+      <h2 class="reveal">03. Start a Conversation</h2>
+      <a
+        href="mailto:pandeynidhi0501@gmail.com"
+        class="reveal"
+        style="
+          font-size: clamp(1.5rem, 6vw, 4rem);
+          color: var(--accent);
+          text-decoration: none;
+          font-weight: 800;
+          display: block;
+          margin-bottom: 1rem;
+        "
+      >
+        Hire Me →
+      </a>
+      <p class="reveal" style="color: var(--mute)">pandeynidhi0501@gmail.com</p>
+    </section>
+
+    <footer
+      style="
+        padding: 4rem 2rem;
+        text-align: center;
+        border-top: 1px solid var(--border);
+        color: var(--mute);
+        font-size: 0.8rem;
+      "
+    >
+      &copy; 2026 Nidhi Pandey. Developed with ☕ and Code.
+    </footer>
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+              // Trigger progress bar animation
+              const fills = entry.target.querySelectorAll(".progress-fill");
+              fills.forEach((fill) => {
+                fill.style.width =
+                  fill.parentElement.previousElementSibling.lastElementChild.innerText;
+              });
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
